@@ -35,5 +35,4 @@ jobs:
         with:
           name: ispc_texcomp
           path: build/libispc_texcomp.dylib
-          retention-days: 7
           archive: false

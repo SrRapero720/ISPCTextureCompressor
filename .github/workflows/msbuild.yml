@@ -55,5 +55,4 @@ jobs:
       with:
         name: ISPCTextureCompressor
         path: "ISPC Texture Compressor/x64/Release/ISPC Texture Compressor.exe"
-        retention-days: 7
         archive: false

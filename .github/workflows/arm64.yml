@@ -22,5 +22,4 @@ jobs:
       with:
         name: ispc_texcomp
         path: build/libispc_texcomp.so
-        retention-days: 7
         archive: false
