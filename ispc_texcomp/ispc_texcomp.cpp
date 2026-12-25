@@ -413,6 +413,7 @@ void GetProfile_alpha_slow(bc7_enc_settings* settings)
 
 void GetProfile_bc6h_veryfast(bc6h_enc_settings* settings)
 {
+    settings->is_signed = false;
     settings->slow_mode = false;
     settings->fast_mode = true;
     settings->fastSkipTreshold = 0;
@@ -422,6 +423,7 @@ void GetProfile_bc6h_veryfast(bc6h_enc_settings* settings)
 
 void GetProfile_bc6h_fast(bc6h_enc_settings* settings)
 {
+    settings->is_signed = false;
     settings->slow_mode = false;
     settings->fast_mode = true;
     settings->fastSkipTreshold = 2;
@@ -431,6 +433,7 @@ void GetProfile_bc6h_fast(bc6h_enc_settings* settings)
 
 void GetProfile_bc6h_basic(bc6h_enc_settings* settings)
 {
+    settings->is_signed = false;
     settings->slow_mode = false;
     settings->fast_mode = false;
     settings->fastSkipTreshold = 4;
@@ -440,6 +443,7 @@ void GetProfile_bc6h_basic(bc6h_enc_settings* settings)
 
 void GetProfile_bc6h_slow(bc6h_enc_settings* settings)
 {
+    settings->is_signed = false;
     settings->slow_mode = true;
     settings->fast_mode = false;
     settings->fastSkipTreshold = 10;
@@ -449,6 +453,7 @@ void GetProfile_bc6h_slow(bc6h_enc_settings* settings)
 
 void GetProfile_bc6h_veryslow(bc6h_enc_settings* settings)
 {
+    settings->is_signed = false;
     settings->slow_mode = true;
     settings->fast_mode = false;
     settings->fastSkipTreshold = 32;
@@ -1683,16 +1688,11 @@ static void CompressBlocksBC6H_impl(const ispc::rgba_surface* src, uint8_t* dst)
 
 void CompressBlocksBC6H(const rgba_surface* src, uint8_t* dst, bc6h_enc_settings* settings)
 {
-    // Check if input is BC6H_SFLOAT (format 144)
-    // For now we always assume signed since that's what we're fixing
-    // In production, this should be determined from settings or format info
-    const bool isSigned = true;
-
-    if (isSigned) {
-        // Use our new implementation for signed BC6H
+    if (settings->is_signed) {
+        // BC6H_SFLOAT only has the conformance test below: it picks the block mode from the block row and lays most modes out wrong
         CompressBlocksBC6H_impl((ispc::rgba_surface*)src, dst);
     } else {
-        // Use ISPC kernel for unsigned BC6H which works correctly
+        // BC6H_UFLOAT, the ISPC kernel
         ispc::CompressBlocksBC6H_ispc((ispc::rgba_surface*)src, dst, (ispc::bc6h_enc_settings*)settings);
     }
 }
@@ -1702,10 +1702,8 @@ static void CompressBlocksBC7_ForcedMode(const rgba_surface* src, uint8_t* dst, 
 
 void CompressBlocksBC7(const rgba_surface* src, uint8_t* dst, bc7_enc_settings* settings)
 {
-    // Check if we should use forced mode for conformance testing
-    // We detect BC7 formats by checking if this is being called for BC7
-    // For now, we'll add a flag or use a simple detection
-    static bool useConformanceMode = true; // Enable forced mode for testing
+    // The conformance test picks the block mode from the block row, ignores the settings and writes past the last block in modes 1, 2 and 6
+    const bool useConformanceMode = false;
 
     if (useConformanceMode) {
         CompressBlocksBC7_ForcedMode(src, dst, settings);
@@ -1928,6 +1926,7 @@ static int BC6H_Quantize(int iValue, int prec, bool bSigned) {
 static void PackBC6H_Bits(uint8_t* block, uint32_t value, int startBit, int numBits) {
     for (int i = 0; i < numBits; i++) {
         int bit = startBit + i;
+        if (bit >= 128) break; // the anchor indices keep their top bit, so every mode is 1 or 2 bits longer than its block
         int byte = bit / 8;
         int bitInByte = bit % 8;
         if (value & (1u << i)) {
