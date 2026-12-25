@@ -1,11 +1,7 @@
-# DISCONTINUATION OF PROJECT #  
-This project will no longer be maintained by Intel.  
-Intel has ceased development and contributions including, but not limited to, maintenance, bug fixes, new releases, or updates, to this project.  
-Intel no longer accepts patches to this project.  
- If you have an ongoing need to use this project, are interested in independently developing it, or would like to maintain patches for the open source software community, please create your own fork of this project.  
+# DISCONTINUATION OF PROJECT
+This project is partially maintained by Samsung and WaterMedia, no longer maintained by Intel
   
 # Fast ISPC Texture Compressor
-
 This repository contains a texture compression library for the following
 formats:
 
@@ -16,8 +12,7 @@ formats:
 * BC1, BC3 (aka DXT1, DXT5) and BC4, BC5 (aka ATI1N, ATI2N)
 
 The library uses the [ISPC compiler](https://ispc.github.io/) to generate CPU
-SIMD-optimized compression algorithms.  For more information, see the [Fast ISPC
-Texture
+SIMD-optimized compression algorithms.  For more information, see the [Fast ISPC Texture
 Compressor](https://software.intel.com/en-us/articles/fast-ispc-texture-compressor-update)
 article on Intel Developer Zone.
 
