@@ -1,9 +1,12 @@
 LIBRARY   ispc_texcomp
 EXPORTS
 	CompressBlocksBC1
+	CompressBlocksBC2
 	CompressBlocksBC3
     CompressBlocksBC4
+    CompressBlocksBC4_SNORM
     CompressBlocksBC5
+    CompressBlocksBC5_SNORM
 	CompressBlocksBC6H
 	CompressBlocksBC7
 	CompressBlocksETC1

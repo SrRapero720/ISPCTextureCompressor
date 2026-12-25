@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2B731BC01C8D9C2000A9B109 /* bc2_encode.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2B731BC11C8D9C2000A9B109 /* bc2_encode.cpp */; };
 		2B731BBA1C8D9C2000A9B109 /* ispc_texcomp_astc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2B731BB51C8D9C2000A9B109 /* ispc_texcomp_astc.cpp */; };
 		2B731BBB1C8D9C2000A9B109 /* ispc_texcomp.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2B731BB61C8D9C2000A9B109 /* ispc_texcomp.cpp */; };
 		2B731BBC1C8D9C2000A9B109 /* ispc_texcomp.h in Headers */ = {isa = PBXBuildFile; fileRef = 2B731BB71C8D9C2000A9B109 /* ispc_texcomp.h */; };
@@ -29,6 +30,7 @@
 
 /* Begin PBXFileReference section */
 		2B731BAE1C8D9B6500A9B109 /* libispc_texcomp.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libispc_texcomp.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B731BC11C8D9C2000A9B109 /* bc2_encode.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = bc2_encode.cpp; path = ispc_texcomp/bc2_encode.cpp; sourceTree = "<group>"; };
 		2B731BB51C8D9C2000A9B109 /* ispc_texcomp_astc.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ispc_texcomp_astc.cpp; path = ispc_texcomp/ispc_texcomp_astc.cpp; sourceTree = "<group>"; };
 		2B731BB61C8D9C2000A9B109 /* ispc_texcomp.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ispc_texcomp.cpp; path = ispc_texcomp/ispc_texcomp.cpp; sourceTree = "<group>"; };
 		2B731BB71C8D9C2000A9B109 /* ispc_texcomp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ispc_texcomp.h; path = ispc_texcomp/ispc_texcomp.h; sourceTree = "<group>"; };
@@ -50,6 +52,7 @@
 		2B731BA51C8D9B6500A9B109 = {
 			isa = PBXGroup;
 			children = (
+				2B731BC11C8D9C2000A9B109 /* bc2_encode.cpp */,
 				2B731BB51C8D9C2000A9B109 /* ispc_texcomp_astc.cpp */,
 				2B731BB61C8D9C2000A9B109 /* ispc_texcomp.cpp */,
 				2B731BB71C8D9C2000A9B109 /* ispc_texcomp.h */,
@@ -157,6 +160,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2B731BC01C8D9C2000A9B109 /* bc2_encode.cpp in Sources */,
 				2B731BBA1C8D9C2000A9B109 /* ispc_texcomp_astc.cpp in Sources */,
 				2B731BBB1C8D9C2000A9B109 /* ispc_texcomp.cpp in Sources */,
 			);

@@ -33,6 +33,7 @@ $(foreach target,$(ISPC_OBJS),ispc_texcomp/kernel_astc_ispc_$(target).o ) \
 ispc_texcomp/kernel_ispc.o \
 $(foreach target,$(ISPC_OBJS),ispc_texcomp/kernel_ispc_$(target).o ) \
 ispc_texcomp/ispc_texcomp_astc.o \
+ispc_texcomp/bc2_encode.o \
 ispc_texcomp/ispc_texcomp.o
 
 all: $(DYNAMIC_LIBRARY)

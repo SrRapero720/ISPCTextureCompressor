@@ -9,6 +9,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="bc2_encode.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="ispc_texcomp.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
